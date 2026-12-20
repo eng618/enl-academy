@@ -8,12 +8,7 @@ import {
   RhythmSection,
   ValueGrid,
 } from '@/components/site/home-sections';
-import { createClient } from '@/utils/supabase/server';
-import { cookies } from 'next/headers';
-
-export default async function Home() {
-  const cookieStore = await cookies();
-  const supabase = createClient(cookieStore);
+export default function Home() {
   return (
     <div className="text-foreground min-h-screen">
       <SiteHeader />

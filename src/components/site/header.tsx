@@ -28,9 +28,17 @@ const navItems = [
 
 export function SiteHeader() {
   const [session, setSession] = useState<Session | null>(null);
-  const supabase = getBrowserSupabaseClient();
 
   useEffect(() => {
+    let supabase: ReturnType<typeof getBrowserSupabaseClient>;
+    try {
+      supabase = getBrowserSupabaseClient();
+    } catch {
+      // Supabase is not configured (e.g. no .env.local yet) — keep the
+      // public header usable in its signed-out state instead of crashing.
+      return;
+    }
+
     let subscription: { unsubscribe: () => void } | null = null;
 
     const loadSession = async () => {
@@ -50,10 +58,16 @@ export function SiteHeader() {
         subscription.unsubscribe();
       }
     };
-  }, [supabase]);
+  }, []);
 
   const signOut = async () => {
     document.cookie = 'role=; path=/; max-age=0';
+    let supabase: ReturnType<typeof getBrowserSupabaseClient>;
+    try {
+      supabase = getBrowserSupabaseClient();
+    } catch {
+      return;
+    }
     const { error } = await supabase.auth.signOut();
     if (error) {
       window.alert(`Sign out error: ${error.message}`);
