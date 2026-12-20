@@ -8,8 +8,7 @@ type AuthenticatedRequestUser = {
 };
 
 type AuthenticatedRequestResult =
-  | { ok: true; data: AuthenticatedRequestUser }
-  | { ok: false; message: string; status: number };
+  { ok: true; data: AuthenticatedRequestUser } | { ok: false; message: string; status: number };
 
 export async function getAuthenticatedRequestUser(request: Request): Promise<AuthenticatedRequestResult> {
   const authHeader = request.headers.get('authorization');

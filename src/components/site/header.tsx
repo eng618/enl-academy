@@ -72,7 +72,7 @@ export function SiteHeader() {
         <nav className="hidden items-center md:flex" aria-label="Main sections">
           {navItems.map((item) => (
             <Button key={item.href} asChild variant="ghost" size="sm">
-              <a href={item.href}>{item.label}</a>
+              <Link href={item.href}>{item.label}</Link>
             </Button>
           ))}
         </nav>
@@ -104,16 +104,16 @@ export function SiteHeader() {
             <DropdownMenuContent sideOffset={6} align="end" className="w-[18rem] p-2">
               {navItems.map((item) => (
                 <DropdownMenuItem asChild key={item.href} className="rounded-md px-3 py-2">
-                  <a href={item.href}>{item.label}</a>
+                  <Link href={item.href}>{item.label}</Link>
                 </DropdownMenuItem>
               ))}
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild className="rounded-md px-3 py-2">
-                <a href="#resources">Resources</a>
+                <Link href="#resources">Resources</Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild className="rounded-md px-3 py-2">
-                <a href="/dashboard">Dashboard</a>
+                <Link href="/dashboard">Dashboard</Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem className="rounded-md px-3 py-2">
